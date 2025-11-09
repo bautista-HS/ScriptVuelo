@@ -1,0 +1,89 @@
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer repeat wait() until player
+
+local character = player.Character
+
+--Declarando confirmadores de botones
+local buttonW = false
+local buttonS = false
+local buttonA = false
+local buttonD = false
+
+local confirmadorVuelo = false 
+
+UserInputService.InputBegan:Connect(function(key)
+
+	-- Flying --> Volar
+	if key.KeyCode == Enum.KeyCode.F then
+		if confirmadorVuelo == false then
+			confirmadorVuelo = true
+
+
+			local bodyVelocity = Instance.new("BodyVelocity")
+			bodyVelocity.MaxForce = Vector3.new(math.huge ,math.huge , math.huge)
+			bodyVelocity.Velocity = Vector3.new(0 ,0 , 0)
+			bodyVelocity.Parent = character.HumanoidRootPart
+
+		else
+			confirmadorVuelo = false
+			character.HumanoidRootPart.BodyVelocity:Destroy()			
+		end		
+	end
+
+	if key.KeyCode == Enum.KeyCode.W then
+		buttonW = true
+
+	elseif key.KeyCode == Enum.KeyCode.S then
+		buttonS = true
+
+	elseif key.KeyCode == Enum.KeyCode.A then
+		buttonA = true
+
+	elseif key.KeyCode == Enum.KeyCode.D then
+		buttonD = true
+	end	
+end)
+
+
+UserInputService.InputEnded:Connect(function(key)
+	if key.KeyCode == Enum.KeyCode.W then
+		buttonW = false
+
+	elseif key.KeyCode == Enum.KeyCode.S then
+		buttonS = false
+
+	elseif key.KeyCode == Enum.KeyCode.A then
+		buttonA = false
+
+	elseif key.KeyCode == Enum.KeyCode.D then
+		buttonD = false
+	end		
+end)
+
+--Sistema de vuelo
+while true do
+
+	if confirmadorVuelo == true then
+		character.HumanoidRootPart.BodyVelocity.Velocity = Vector3.new(0,0,0)
+
+		if buttonW == true then
+			character.HumanoidRootPart.BodyVelocity.Velocity = game.Workspace.CurrentCamera.CFrame.LookVector * 80
+		end
+
+		if buttonS == true then
+			character.HumanoidRootPart.BodyVelocity.Velocity = game.Workspace.CurrentCamera.CFrame.LookVector * -80
+		end
+
+		if buttonA == true then
+			character.HumanoidRootPart.BodyVelocity.Velocity = game.Workspace.CurrentCamera.CFrame.RightVector * -80	
+		end
+
+		if buttonD == true then
+			character.HumanoidRootPart.BodyVelocity.Velocity = game.Workspace.CurrentCamera.CFrame.RightVector * 80
+		end
+	end
+
+	wait()
+end
